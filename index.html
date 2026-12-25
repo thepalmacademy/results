@@ -1242,5 +1242,27 @@ renderResults = function (res) {
   renderResultsBefore(res);
 };
 </script>
+   <script>
+/* Term and year from the admin page */
+(function () {
+  var top = document.querySelector('.header p');
+  var lower = document.querySelector('#lowerSheet .ls-term');
+  var first = top.textContent;
+
+  function show(label) {
+    top.textContent = label;
+    lower.textContent = label;
+  }
+
+  var before = renderResults;
+  renderResults = function (res) {
+    show(res.termLabel || first);
+    before(res);
+  };
+
+  var out = logout;
+  logout = function () { show(first); out(); };
+})();
+</script>
 </body>
 </html>
