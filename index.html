@@ -1221,5 +1221,15 @@ body.mpu .std3-photo{width:66px;height:66px}
   logout = function () { clearPhoto(); logoutBefore(); };
 })();
 </script>
+   <style>
+@media print{
+  .header.with-photo{grid-template-columns:140px minmax(0,1fr) 140px!important}
+  .header.with-photo .logo-chip img{width:122px!important;height:92px!important}
+  .header.with-photo .std3-photo{width:108px;height:108px}
+}
+body.mpu .header.with-photo{grid-template-columns:140px minmax(0,1fr) 140px!important}
+body.mpu .header.with-photo .logo-chip img{width:122px!important;height:92px!important}
+body.mpu .header.with-photo .std3-photo{width:108px;height:108px}
+</style>
 </body>
 </html>
