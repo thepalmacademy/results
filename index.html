@@ -1232,13 +1232,13 @@ body.mpu .header.with-photo .logo-chip img{width:122px!important;height:92px!imp
 body.mpu .header.with-photo .std3-photo{width:108px;height:108px}
 </style>
 <script>
-/* Headteacher signature: letters or picture */
+/* Headteacher signature: letters only */
 var renderResultsBefore = renderResults;
 renderResults = function (res) {
-  var text = res.headPicture ? '' : (res.headInitials || 'M.R.M.');
-  document.getElementById('rHeadName').textContent = text;
-  document.getElementById('lHeadName').textContent = text;
-  if (res.headInitials) res.headmasterSigUrl = '';
+  var letters = res.headInitials || 'M.R.M.';
+  res.headmasterSigUrl = '';
+  document.getElementById('rHeadName').textContent = letters;
+  document.getElementById('lHeadName').textContent = letters;
   renderResultsBefore(res);
 };
 </script>
