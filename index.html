@@ -1231,5 +1231,16 @@ body.mpu .header.with-photo{grid-template-columns:140px minmax(0,1fr) 140px!impo
 body.mpu .header.with-photo .logo-chip img{width:122px!important;height:92px!important}
 body.mpu .header.with-photo .std3-photo{width:108px;height:108px}
 </style>
+   <script>
+/* Headteacher's typed signature */
+var renderResultsBefore = renderResults;
+renderResults = function (res) {
+  var text = res.headInitials || 'M.R.M.';
+  document.getElementById('rHeadName').textContent = text;
+  document.getElementById('lHeadName').textContent = text;
+  if (res.headInitials) res.headmasterSigUrl = '';
+  renderResultsBefore(res);
+};
+</script>
 </body>
 </html>
